@@ -1,0 +1,46 @@
+import { useState } from "react";
+import { LoadingScreen } from "./components/LoadingScreen";
+import { Navigation } from "./components/Navigation";
+import { Footer } from "./components/Footer";
+import { Hero } from "./sections/Hero";
+import { About } from "./sections/About";
+import { Skills } from "./sections/Skills";
+import { Projects } from "./sections/Projects";
+import { Experience } from "./sections/Experience";
+import { Contact } from "./sections/Contact";
+import { SmoothScrollProvider } from "./lib/smoothScroll";
+import { useDeviceCapability } from "./hooks/useDeviceCapability";
+
+function App() {
+  const [loading, setLoading] = useState(true);
+  const tier = useDeviceCapability();
+
+  return (
+    <SmoothScrollProvider>
+      <LoadingScreen onComplete={() => setLoading(false)} />
+      <div
+        className="noise-overlay"
+        style={{ visibility: loading ? "hidden" : "visible" }}
+      />
+      <div
+        style={{
+          opacity: loading ? 0 : 1,
+          transition: "opacity 0.6s ease",
+        }}
+      >
+        <Navigation />
+        <main>
+          <Hero tier={tier} />
+          <About tier={tier} />
+          <Skills />
+          <Projects />
+          <Experience />
+          <Contact />
+        </main>
+        <Footer tier={tier} />
+      </div>
+    </SmoothScrollProvider>
+  );
+}
+
+export default App;
