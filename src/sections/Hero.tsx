@@ -1,13 +1,25 @@
-import { useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { HeroScene } from "../components/HeroScene";
 import { MagneticButton } from "../components/MagneticButton";
 import { profile } from "../data/content";
 import { gsap } from "../lib/smoothScroll";
 import type { DeviceTier } from "../hooks/useDeviceCapability";
 
+const HeroScene = lazy(() =>
+  import("../components/HeroScene").then((module) => ({
+    default: module.HeroScene,
+  }))
+);
+
 export function Hero({ tier }: { tier: DeviceTier }) {
   const scrollHintRef = useRef<HTMLDivElement>(null);
+  const [sceneReady, setSceneReady] = useState(false);
+
+  useEffect(() => {
+    if (tier === "low") return;
+    const timeout = window.setTimeout(() => setSceneReady(true), 1200);
+    return () => window.clearTimeout(timeout);
+  }, [tier]);
 
   useEffect(() => {
     if (!scrollHintRef.current) return;
@@ -36,7 +48,11 @@ export function Hero({ tier }: { tier: DeviceTier }) {
       className="relative h-screen w-full overflow-hidden bg-void"
     >
       <div className="absolute inset-0">
-        <HeroScene tier={tier} />
+        {sceneReady || tier === "low" ? (
+          <Suspense fallback={null}>
+            <HeroScene tier={tier} />
+          </Suspense>
+        ) : null}
       </div>
 
       <div className="absolute inset-0 bg-gradient-to-b from-void/20 via-transparent to-void pointer-events-none" />

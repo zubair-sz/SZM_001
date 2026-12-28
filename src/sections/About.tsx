@@ -1,7 +1,13 @@
+import { lazy, Suspense } from "react";
 import { about } from "../data/content";
 import { Reveal } from "../components/Reveal";
-import { AboutVisual } from "../components/AboutVisual";
 import type { DeviceTier } from "../hooks/useDeviceCapability";
+
+const AboutVisual = lazy(() =>
+  import("../components/AboutVisual").then((module) => ({
+    default: module.AboutVisual,
+  }))
+);
 
 export function About({ tier }: { tier: DeviceTier }) {
   return (
@@ -33,7 +39,9 @@ export function About({ tier }: { tier: DeviceTier }) {
         <Reveal delay={0.2} y={60}>
           <div className="relative aspect-square max-w-md mx-auto">
             <div className="absolute inset-0 rounded-[2.5rem] glass-panel overflow-hidden">
-              <AboutVisual tier={tier} />
+              <Suspense fallback={null}>
+                <AboutVisual tier={tier} />
+              </Suspense>
             </div>
           </div>
         </Reveal>

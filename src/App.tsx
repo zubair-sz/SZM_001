@@ -18,14 +18,15 @@ function App() {
   return (
     <SmoothScrollProvider>
       <LoadingScreen onComplete={() => setLoading(false)} />
+      {loading ? null : (
+        <>
       <div
         className="noise-overlay"
-        style={{ visibility: loading ? "hidden" : "visible" }}
+        style={{ visibility: "visible" }}
       />
       <div
         style={{
-          opacity: loading ? 0 : 1,
-          transition: "opacity 0.6s ease",
+          opacity: 1,
         }}
       >
         <Navigation />
@@ -39,6 +40,8 @@ function App() {
         </main>
         <Footer tier={tier} />
       </div>
+        </>
+      )}
     </SmoothScrollProvider>
   );
 }

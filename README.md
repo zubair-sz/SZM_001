@@ -49,12 +49,17 @@ src/
   rather than fetched from a remote HDRI CDN — this avoids an external dependency and
   keeps the hero scene working even with no network access after the initial page load.
 
-## Things to personalize before you deploy
+## Deployment
 
-- **`public/resume.pdf`** is a placeholder — replace it with your real resume PDF (same filename, or update the link in `src/sections/Hero.tsx`).
+- The project includes `netlify.toml` for Netlify builds (`npm run build`, publish directory `dist`).
+- `public/_redirects` preserves SPA routes on Netlify.
+- `public/resume.pdf` is the resume downloaded by the hero button.
+
+## Things to personalize
+
 - **Project links**: `src/data/content.ts` → `projects[].github` / `.demo` are left unset per the brief ("do not invent project URLs"). Add them once the repos/demos are public and wire them into `src/sections/Projects.tsx`'s Code / Live Demo buttons.
 - **Fonts**: `index.html` loads Space Grotesk + Inter from Google Fonts. Swap for self-hosted fonts if you need to avoid the external request entirely.
-- **Favicon**: `public/favicon.svg` is the Vite default — replace with your own mark.
+- **Favicon**: replace `public/favicon.svg` with your own mark if needed.
 
 ## Known trade-offs
 
