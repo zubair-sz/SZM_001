@@ -11,6 +11,7 @@ import { Experience } from "./sections/Experience";
 import { Contact } from "./sections/Contact";
 import { SmoothScrollProvider } from "./lib/smoothScroll";
 import { useDeviceCapability } from "./hooks/useDeviceCapability";
+import { WanderingCat } from "./components/WanderingCat";
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -26,6 +27,7 @@ function App() {
       </a>
       <LoadingScreen onComplete={() => setLoading(false)} />
       <AuroraBackground />
+      <WanderingCat />
       <div
         className="noise-overlay"
         style={{ visibility: loading ? "hidden" : "visible" }}
