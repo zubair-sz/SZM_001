@@ -33,15 +33,14 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
 
     lenis.on("scroll", ScrollTrigger.update);
 
-    const updateLenis = (time: number) => {
+    gsap.ticker.add((time) => {
       lenis.raf(time * 1000);
-    };
-    gsap.ticker.add(updateLenis);
+    });
     gsap.ticker.lagSmoothing(0);
 
     return () => {
       lenis.destroy();
-      gsap.ticker.remove(updateLenis);
+      gsap.ticker.remove(() => {});
     };
   }, []);
 

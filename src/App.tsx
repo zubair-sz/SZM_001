@@ -2,6 +2,7 @@ import { useState } from "react";
 import { LoadingScreen } from "./components/LoadingScreen";
 import { Navigation } from "./components/Navigation";
 import { Footer } from "./components/Footer";
+import { AuroraBackground } from "./components/AuroraBackground";
 import { Hero } from "./sections/Hero";
 import { About } from "./sections/About";
 import { Skills } from "./sections/Skills";
@@ -18,21 +19,22 @@ function App() {
   return (
     <SmoothScrollProvider>
       <LoadingScreen onComplete={() => setLoading(false)} />
-      {loading ? null : (
-        <>
+      <AuroraBackground />
       <div
         className="noise-overlay"
-        style={{ visibility: "visible" }}
+        style={{ visibility: loading ? "hidden" : "visible" }}
       />
       <div
+        className="relative z-10"
         style={{
-          opacity: 1,
+          opacity: loading ? 0 : 1,
+          transition: "opacity 0.6s ease",
         }}
       >
         <Navigation />
         <main>
           <Hero tier={tier} />
-          <About tier={tier} />
+          <About />
           <Skills />
           <Projects />
           <Experience />
@@ -40,8 +42,6 @@ function App() {
         </main>
         <Footer tier={tier} />
       </div>
-        </>
-      )}
     </SmoothScrollProvider>
   );
 }

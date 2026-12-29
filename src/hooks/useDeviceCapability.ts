@@ -38,7 +38,7 @@ function detectTier(): DeviceTier {
 }
 
 export function useDeviceCapability(): DeviceTier {
-  const [tier, setTier] = useState<DeviceTier>(() => detectTier());
+  const [tier, setTier] = useState<DeviceTier>("high");
 
   useEffect(() => {
     setTier(detectTier());

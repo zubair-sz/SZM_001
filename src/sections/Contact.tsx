@@ -7,13 +7,13 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="relative py-28 md:py-40 bg-charcoal border-t border-white/5 overflow-hidden"
+      className="relative py-28 md:py-40 border-t border-white/5 overflow-hidden"
     >
       <div
         className="absolute inset-0 pointer-events-none opacity-40"
         style={{
           background:
-            "radial-gradient(circle at 50% 30%, rgba(79,168,255,0.12), transparent 60%)",
+            "radial-gradient(circle at 35% 25%, rgba(139,123,255,0.18), transparent 60%), radial-gradient(circle at 70% 60%, rgba(63,226,224,0.12), transparent 65%)",
         }}
       />
 

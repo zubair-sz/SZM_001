@@ -28,17 +28,7 @@ export class SceneErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        this.props.fallback ?? (
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div
-              className="w-56 h-56 rounded-[2rem] opacity-50"
-              style={{
-                background:
-                  "radial-gradient(circle at 30% 30%, rgba(79,168,255,0.25), transparent 60%), linear-gradient(135deg, #2a2d33, #0e1013)",
-              }}
-            />
-          </div>
-        )
+        this.props.fallback ?? <div className="absolute inset-0" />
       );
     }
     return this.props.children;

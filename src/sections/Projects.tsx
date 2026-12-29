@@ -8,7 +8,7 @@ export function Projects() {
   return (
     <section
       id="projects"
-      className="relative py-28 md:py-40 bg-charcoal border-t border-white/5"
+      className="relative py-28 md:py-40 border-t border-white/5"
     >
       <div className="mx-auto max-w-6xl px-6">
         <Reveal>
@@ -53,7 +53,7 @@ function ProjectCard({
         className="absolute -inset-20 opacity-0 group-hover:opacity-100 pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle at center, rgba(79,168,255,0.12), transparent 60%)",
+            "radial-gradient(circle at center, rgba(139,123,255,0.14), transparent 60%)",
         }}
         transition={{ duration: 0.4 }}
       />

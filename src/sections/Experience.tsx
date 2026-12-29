@@ -5,7 +5,7 @@ export function Experience() {
   return (
     <section
       id="experience"
-      className="relative py-28 md:py-40 bg-void border-t border-white/5"
+      className="relative py-28 md:py-40 border-t border-white/5"
     >
       <div className="mx-auto max-w-5xl px-6">
         <Reveal>
@@ -21,7 +21,7 @@ export function Experience() {
           {experience.map((job, i) => (
             <Reveal key={job.company} delay={0.08 * i} y={30}>
               <div className="relative pb-14 last:pb-0">
-                <span className="absolute -left-[41px] md:-left-[57px] top-1.5 h-3 w-3 rounded-full bg-electric shadow-[0_0_12px_rgba(79,168,255,0.8)]" />
+                <span className="absolute -left-[41px] md:-left-[57px] top-1.5 h-3 w-3 rounded-full bg-electric shadow-[0_0_12px_rgba(139,123,255,0.85)]" />
                 <p className="text-xs tracking-[0.2em] uppercase text-electric mb-2">
                   {job.period}
                 </p>
