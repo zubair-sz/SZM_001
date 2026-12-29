@@ -18,7 +18,7 @@ function SpinningRing() {
         color="#9aa0aa"
         metalness={1}
         roughness={0.25}
-        emissive="#4fa8ff"
+        emissive="#8b7bff"
         emissiveIntensity={0.15}
       />
     </mesh>

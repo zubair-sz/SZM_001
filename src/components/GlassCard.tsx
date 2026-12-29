@@ -45,10 +45,10 @@ export function GlassCard({
         background: useTransform(
           [glowX, glowY],
           ([gx, gy]: number[] | string[]) =>
-            `radial-gradient(400px circle at ${gx}% ${gy}%, rgba(79,168,255,0.12), transparent 60%), rgba(255,255,255,0.04)`
+            `radial-gradient(400px circle at ${gx}% ${gy}%, rgba(139,123,255,0.14), transparent 60%), rgba(255,255,255,0.04)`
         ),
       }}
-      className={`glass-panel rounded-2xl transition-shadow duration-300 hover:shadow-[0_0_40px_rgba(79,168,255,0.15)] ${className}`}
+      className={`glass-panel rounded-2xl transition-shadow duration-300 hover:shadow-[0_0_40px_rgba(139,123,255,0.18)] ${className}`}
     >
       {children}
     </motion.div>

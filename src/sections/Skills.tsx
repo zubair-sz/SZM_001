@@ -6,7 +6,7 @@ export function Skills() {
   return (
     <section
       id="skills"
-      className="relative py-28 md:py-40 bg-void border-t border-white/5"
+      className="relative py-28 md:py-40 border-t border-white/5"
     >
       <div className="mx-auto max-w-6xl px-6">
         <Reveal>

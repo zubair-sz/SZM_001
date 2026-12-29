@@ -4,15 +4,18 @@
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  --color-void: #07080a;
-  --color-charcoal: #0e1013;
-  --color-charcoal-2: #15171b;
-  --color-silver: #c7cbd1;
-  --color-silver-dim: #8b909a;
-  --color-electric: #4fa8ff;
-  --color-electric-dim: #2d5f91;
-  --color-glass: rgba(255, 255, 255, 0.04);
-  --color-glass-border: rgba(255, 255, 255, 0.08);
+  /* "Aurora" palette — deep indigo-black base, violet + cyan + magenta accents */
+  --color-void: #06070f;
+  --color-charcoal: #0b0d1c;
+  --color-charcoal-2: #121428;
+  --color-silver: #e4e3f2;
+  --color-silver-dim: #9b9ab3;
+  --color-electric: #8b7bff;
+  --color-electric-dim: #463a8f;
+  --color-cyan: #3fe2e0;
+  --color-magenta: #ff6ec7;
+  --color-glass: rgba(255, 255, 255, 0.045);
+  --color-glass-border: rgba(160, 150, 255, 0.14);
 }
 
 * {
@@ -46,7 +49,7 @@ body {
   background: var(--color-void);
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a2d33;
+  background: #2a2a45;
   border-radius: 8px;
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -65,14 +68,21 @@ body {
 }
 
 .text-gradient {
-  background: linear-gradient(135deg, #ffffff 0%, #c7cbd1 50%, #7c8591 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #e4e3f2 45%, #b9b4e8 75%, #8b7bff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-aurora {
+  background: linear-gradient(100deg, #8b7bff 0%, #c893ff 35%, #3fe2e0 70%, #8b7bff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .glow-electric {
-  text-shadow: 0 0 40px rgba(79, 168, 255, 0.35);
+  text-shadow: 0 0 50px rgba(139, 123, 255, 0.3), 0 0 90px rgba(63, 226, 224, 0.12);
 }
 
 /* Magnetic / premium button */
@@ -80,6 +90,10 @@ body {
   position: relative;
   isolation: isolate;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-gradient {
+  background: linear-gradient(135deg, #8b7bff 0%, #6a5cdb 50%, #3fe2e0 150%);
 }
 
 /* Reduced motion */
@@ -115,4 +129,60 @@ body {
   text-transform: uppercase;
   font-size: 0.7rem;
   color: var(--color-electric);
+}
+
+/* ----- Aurora mesh background ----- */
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--color-void);
+}
+
+.aurora-bg::before {
+  content: "";
+  position: absolute;
+  /* Oversized well beyond the viewport so drifting/scaling never reveals
+     a hard edge, and each gradient fades to fully transparent long
+     before it could reach the element's own boundary. */
+  inset: -60%;
+  background-image:
+    radial-gradient(28% 30% at 22% 24%, rgba(139, 123, 255, 0.4), transparent 60%),
+    radial-gradient(30% 32% at 80% 22%, rgba(63, 226, 224, 0.28), transparent 60%),
+    radial-gradient(26% 28% at 30% 78%, rgba(255, 110, 199, 0.2), transparent 60%),
+    radial-gradient(32% 34% at 76% 82%, rgba(107, 92, 219, 0.28), transparent 60%);
+  filter: blur(90px) saturate(125%);
+  animation: aurora-drift 32s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.aurora-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    120% 90% at 50% 0%,
+    transparent 0%,
+    var(--color-void) 72%
+  );
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-1.5%, 1.5%, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(1.5%, -1%, 0) scale(1.02);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-bg::before {
+    animation: none;
+  }
 }

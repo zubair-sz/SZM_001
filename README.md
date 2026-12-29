@@ -21,6 +21,18 @@ npm run build       # type-check + production build to dist/
 npm run preview     # preview the production build locally
 ```
 
+## Netlify deployment
+
+This project is configured for Netlify by `netlify.toml`:
+
+- Build command: `npm run build`
+- Publish directory: `dist`
+- Node.js version: `20`
+- SPA fallback: redirects every route to `index.html`
+
+In Netlify, connect the GitHub repository and deploy with the settings above. The
+initial deployment will not require manual build-setting overrides.
+
 ## Project structure
 
 ```
@@ -49,17 +61,12 @@ src/
   rather than fetched from a remote HDRI CDN — this avoids an external dependency and
   keeps the hero scene working even with no network access after the initial page load.
 
-## Deployment
+## Things to personalize before you deploy
 
-- The project includes `netlify.toml` for Netlify builds (`npm run build`, publish directory `dist`).
-- `public/_redirects` preserves SPA routes on Netlify.
-- `public/resume.pdf` is the resume downloaded by the hero button.
-
-## Things to personalize
-
+- **`public/resume.pdf`** is a placeholder — replace it with your real resume PDF (same filename, or update the link in `src/sections/Hero.tsx`).
 - **Project links**: `src/data/content.ts` → `projects[].github` / `.demo` are left unset per the brief ("do not invent project URLs"). Add them once the repos/demos are public and wire them into `src/sections/Projects.tsx`'s Code / Live Demo buttons.
 - **Fonts**: `index.html` loads Space Grotesk + Inter from Google Fonts. Swap for self-hosted fonts if you need to avoid the external request entirely.
-- **Favicon**: replace `public/favicon.svg` with your own mark if needed.
+- **Favicon**: `public/favicon.svg` is the Vite default — replace with your own mark.
 
 ## Known trade-offs
 
