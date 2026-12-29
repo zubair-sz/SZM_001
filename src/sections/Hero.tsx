@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
+import { FiArrowRight, FiDownload, FiMapPin } from "react-icons/fi";
 import { HeroScene } from "../components/HeroScene";
 import { MagneticButton } from "../components/MagneticButton";
 import { profile } from "../data/content";
@@ -48,7 +49,10 @@ export function Hero({ tier }: { tier: DeviceTier }) {
           transition={{ delay: 1.0, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="eyebrow mb-6"
         >
-          {profile.location}
+          <span className="inline-flex items-center gap-2">
+            <FiMapPin aria-hidden="true" />
+            {profile.location}
+          </span>
         </motion.p>
 
         <motion.h1
@@ -88,6 +92,7 @@ export function Hero({ tier }: { tier: DeviceTier }) {
             onClick={() => handleScrollTo("#projects")}
             variant="solid"
           >
+            <FiArrowRight aria-hidden="true" />
             Explore My Work
           </MagneticButton>
           <MagneticButton
@@ -95,6 +100,7 @@ export function Hero({ tier }: { tier: DeviceTier }) {
             href="/resume.pdf"
             variant="outline"
           >
+            <FiDownload aria-hidden="true" />
             Download Resume
           </MagneticButton>
         </motion.div>

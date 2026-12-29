@@ -1,8 +1,38 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { FiGithub, FiExternalLink } from "react-icons/fi";
+import {
+  FiCode,
+  FiDatabase,
+  FiExternalLink,
+  FiGithub,
+  FiServer,
+  FiShield,
+  FiTool,
+  FiLayers,
+  FiMonitor,
+  FiCheckCircle,
+} from "react-icons/fi";
 import { projects } from "../data/content";
 import { Reveal } from "../components/Reveal";
+
+const technologyIcons = {
+  Java: FiCode,
+  "Java 25": FiCode,
+  "Spring Boot": FiServer,
+  WebFlux: FiLayers,
+  R2DBC: FiDatabase,
+  PostgreSQL: FiDatabase,
+  MongoDB: FiDatabase,
+  JWT: FiShield,
+  Flyway: FiTool,
+  TypeScript: FiCode,
+  Playwright: FiCheckCircle,
+  "API Testing": FiCheckCircle,
+  Allure: FiCheckCircle,
+  "React.js": FiMonitor,
+  "Node.js": FiServer,
+  "Express.js": FiServer,
+};
 
 export function Projects() {
   return (
@@ -95,9 +125,14 @@ function ProjectCard({
                     : { opacity: 0.7, y: 0 }
                 }
                 transition={{ delay: ti * 0.03, duration: 0.3 }}
-                className="text-xs tracking-wide text-electric/90 border border-electric/25 rounded-full px-3 py-1"
+                className="inline-flex items-center gap-1.5 text-xs tracking-wide text-electric/90 border border-electric/25 rounded-full px-3 py-1"
               >
-                {tech}
+                {(() => {
+                  const Icon =
+                    technologyIcons[tech as keyof typeof technologyIcons] ?? FiCode;
+                  return <Icon aria-hidden="true" className="shrink-0" />;
+                })()}
+                <span>{tech}</span>
               </motion.span>
             ))}
           </div>
