@@ -40,3 +40,5 @@ export function FooterOrb() {
     </div>
   );
 }
+
+export default FooterOrb;

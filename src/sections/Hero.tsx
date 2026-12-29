@@ -1,11 +1,12 @@
-import { useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { FiArrowRight, FiDownload, FiMapPin } from "react-icons/fi";
-import { HeroScene } from "../components/HeroScene";
 import { MagneticButton } from "../components/MagneticButton";
 import { profile } from "../data/content";
 import { gsap } from "../lib/smoothScroll";
 import type { DeviceTier } from "../hooks/useDeviceCapability";
+
+const HeroScene = lazy(() => import("../components/HeroScene"));
 
 export function Hero({ tier }: { tier: DeviceTier }) {
   const scrollHintRef = useRef<HTMLDivElement>(null);
@@ -37,7 +38,9 @@ export function Hero({ tier }: { tier: DeviceTier }) {
       className="relative h-screen w-full overflow-hidden"
     >
       <div className="absolute inset-0">
-        <HeroScene tier={tier} />
+        <Suspense fallback={<div className="h-full w-full" />}>
+          <HeroScene tier={tier} />
+        </Suspense>
       </div>
 
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-void pointer-events-none" />

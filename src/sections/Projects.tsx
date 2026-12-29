@@ -15,6 +15,16 @@ import {
 import { projects } from "../data/content";
 import { Reveal } from "../components/Reveal";
 
+const projectCategories = ["All", "Backend", "Automation", "Management"] as const;
+type ProjectCategory = (typeof projectCategories)[number];
+
+const categoryByProject: Record<string, Exclude<ProjectCategory, "All">> = {
+  "mf-erp": "Backend",
+  kitecyber: "Automation",
+  "laser-shop": "Management",
+  "room-mgmt": "Management",
+};
+
 const technologyIcons = {
   Java: FiCode,
   "Java 25": FiCode,
@@ -35,6 +45,12 @@ const technologyIcons = {
 };
 
 export function Projects() {
+  const [category, setCategory] = useState<ProjectCategory>("All");
+  const visibleProjects =
+    category === "All"
+      ? projects
+      : projects.filter((project) => categoryByProject[project.id] === category);
+
   return (
     <section
       id="projects"
@@ -50,8 +66,28 @@ export function Projects() {
           </h2>
         </Reveal>
 
+        <Reveal delay={0.15}>
+          <div className="mb-10 flex flex-wrap justify-center gap-2" role="group" aria-label="Filter projects">
+            {projectCategories.map((item) => (
+              <button
+                key={item}
+                type="button"
+                aria-pressed={category === item}
+                onClick={() => setCategory(item)}
+                className={`rounded-full border px-4 py-2 text-xs tracking-wide transition-colors ${
+                  category === item
+                    ? "border-electric/60 bg-electric/15 text-electric"
+                    : "border-white/10 text-silver-dim hover:border-electric/40 hover:text-silver"
+                }`}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+        </Reveal>
+
         <div className="space-y-8">
-          {projects.map((project, i) => (
+          {visibleProjects.map((project, i) => (
             <Reveal key={project.id} delay={0.05 * i} y={50}>
               <ProjectCard project={project} index={i} />
             </Reveal>

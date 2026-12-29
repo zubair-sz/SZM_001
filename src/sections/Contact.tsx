@@ -42,6 +42,8 @@ export function Contact() {
               as="a"
               href={profile.github}
               variant="outline"
+              target="_blank"
+              rel="noreferrer"
             >
               <FiGithub /> GitHub
             </MagneticButton>

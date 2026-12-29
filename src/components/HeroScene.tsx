@@ -106,3 +106,5 @@ export function HeroScene({ tier }: { tier: DeviceTier }) {
     </SceneErrorBoundary>
   );
 }
+
+export default HeroScene;

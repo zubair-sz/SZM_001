@@ -1,7 +1,9 @@
-import { FooterOrb } from "./FooterOrb";
+import { lazy, Suspense } from "react";
 import type { DeviceTier } from "../hooks/useDeviceCapability";
 import { FiGithub } from "react-icons/fi";
 import { profile } from "../data/content";
+
+const FooterOrb = lazy(() => import("./FooterOrb"));
 
 export function Footer({ tier }: { tier: DeviceTier }) {
   return (
@@ -22,7 +24,9 @@ export function Footer({ tier }: { tier: DeviceTier }) {
         </a>
         {tier !== "low" && (
           <div className="order-1 sm:order-3">
-            <FooterOrb />
+            <Suspense fallback={<div className="w-20 h-20" />}>
+              <FooterOrb />
+            </Suspense>
           </div>
         )}
       </div>

@@ -1,5 +1,6 @@
 import { experience, education } from "../data/content";
 import { Reveal } from "../components/Reveal";
+import { FiAward, FiMapPin } from "react-icons/fi";
 
 export function Experience() {
   return (
@@ -52,12 +53,14 @@ export function Experience() {
             <p className="eyebrow mb-4 text-center">Education</p>
           </Reveal>
           <Reveal delay={0.1}>
-            <div className="max-w-md mx-auto text-center">
+            <div className="max-w-md mx-auto text-center rounded-3xl border border-white/10 bg-white/[0.035] p-8">
+              <FiAward className="mx-auto mb-4 text-3xl text-electric" aria-hidden="true" />
               <h3 className="font-display text-xl md:text-2xl text-silver font-semibold mb-2">
                 {education.degree}
               </h3>
               <p className="text-silver-dim">{education.institution}</p>
-              <p className="text-sm text-silver-dim/70 mt-1">
+              <p className="mt-2 inline-flex items-center gap-2 text-sm text-silver-dim/70">
+                <FiMapPin aria-hidden="true" />
                 {education.location} &middot; Graduated {education.graduated}
               </p>
             </div>

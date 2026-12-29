@@ -5,11 +5,31 @@ import { navLinks, profile } from "../data/content";
 export function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("hero");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const sections = navLinks
+      .map((link) => document.querySelector(link.href))
+      .filter((section): section is HTMLElement => section instanceof HTMLElement);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible?.target.id) setActiveSection(visible.target.id);
+      },
+      { rootMargin: "-35% 0px -55%", threshold: [0.05, 0.25, 0.5] }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
   const handleNavClick = (href: string) => {
@@ -49,9 +69,19 @@ export function Navigation() {
                 e.preventDefault();
                 handleNavClick(link.href);
               }}
-              className="text-xs tracking-[0.15em] uppercase text-silver-dim hover:text-electric transition-colors duration-300"
+              className={`relative text-xs tracking-[0.15em] uppercase transition-colors duration-300 ${
+                activeSection === link.href.slice(1)
+                  ? "text-electric"
+                  : "text-silver-dim hover:text-electric"
+              }`}
             >
               {link.label}
+              {activeSection === link.href.slice(1) && (
+                <motion.span
+                  layoutId="active-navigation"
+                  className="absolute -bottom-2 left-1/2 h-px w-5 -translate-x-1/2 bg-electric"
+                />
+              )}
             </a>
           ))}
         </nav>
@@ -59,6 +89,8 @@ export function Navigation() {
         <button
           className="md:hidden text-silver"
           aria-label="Toggle menu"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
           onClick={() => setMenuOpen((v) => !v)}
         >
           <div className="w-6 flex flex-col gap-1.5">
@@ -81,6 +113,7 @@ export function Navigation() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
+            id="mobile-navigation"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
@@ -95,7 +128,11 @@ export function Navigation() {
                   e.preventDefault();
                   handleNavClick(link.href);
                 }}
-                className="text-sm tracking-[0.1em] uppercase text-silver-dim hover:text-electric transition-colors"
+                className={`text-sm tracking-[0.1em] uppercase transition-colors ${
+                  activeSection === link.href.slice(1)
+                    ? "text-electric"
+                    : "text-silver-dim hover:text-electric"
+                }`}
               >
                 {link.label}
               </a>
