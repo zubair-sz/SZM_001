@@ -55,9 +55,12 @@ export function Navigation() {
             e.preventDefault();
             handleNavClick("#hero");
           }}
-          className="font-display text-sm tracking-[0.15em] uppercase text-silver"
+          className="group flex items-center gap-3 font-display text-sm tracking-[0.15em] uppercase text-silver"
         >
-          {profile.name}
+          <span className="grid h-9 w-9 place-items-center rounded-full border border-electric/40 bg-electric/10 text-xs font-semibold tracking-normal text-electric shadow-[0_0_20px_rgba(139,123,255,0.18)] transition-colors group-hover:border-electric/70 group-hover:bg-electric/20">
+            MZ
+          </span>
+          <span className="hidden sm:inline">{profile.name}</span>
         </a>
 
         <nav className="hidden md:flex items-center gap-8">
