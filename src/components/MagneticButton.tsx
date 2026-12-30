@@ -49,7 +49,7 @@ export function MagneticButton({
 
   const baseClasses =
     variant === "solid"
-      ? "btn-gradient text-white shadow-[0_8px_30px_rgba(139,123,255,0.35)] hover:shadow-[0_8px_40px_rgba(63,226,224,0.4)] hover:brightness-110"
+      ? "btn-gradient text-void shadow-none hover:brightness-110"
       : "glass-panel text-silver hover:border-electric/50";
 
   return (

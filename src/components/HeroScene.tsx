@@ -24,7 +24,7 @@ function GridFloor() {
   return (
     <gridHelper
       ref={grid}
-      args={[60, 48, "#6a5cdb", "#1c1d33"]}
+      args={[60, 48, "#ff4258", "#262626"]}
       position={[0, -2.6, 0]}
     />
   );
@@ -39,7 +39,7 @@ function AmbientParticles({ count }: { count: number }) {
       size={1.4}
       speed={0.15}
       opacity={0.45}
-      color="#cfc9ff"
+      color="#eeeae4"
       position={[0, 1, -1]}
     />
   );
@@ -49,8 +49,8 @@ function SceneLights() {
   return (
     <>
       <ambientLight intensity={0.5} />
-      <pointLight position={[-4, 3, 2]} intensity={0.5} color="#8b7bff" />
-      <pointLight position={[4, -1, -2]} intensity={0.35} color="#3fe2e0" />
+      <pointLight position={[-4, 3, 2]} intensity={0.5} color="#ff4258" />
+      <pointLight position={[4, -1, -2]} intensity={0.35} color="#eeeae4" />
     </>
   );
 }
@@ -87,7 +87,7 @@ export function HeroScene({ tier }: { tier: DeviceTier }) {
         camera={{ position: [0, 0.8, 8], fov: 42 }}
         gl={{ antialias: true, powerPreference: "high-performance", alpha: true }}
       >
-        <fog attach="fog" args={["#06070f", 7, 17]} />
+        <fog attach="fog" args={["#090909", 7, 17]} />
         <Suspense fallback={null}>
           <SceneContents tier={tier} />
           {tier === "high" && (

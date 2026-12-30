@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { navLinks, profile } from "../data/content";
 
@@ -6,6 +6,9 @@ export function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
+  const markRef = useRef<HTMLButtonElement>(null);
+  const [burst, setBurst] = useState<{ x: number; y: number } | null>(null);
+  const [pressed, setPressed] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -38,6 +41,17 @@ export function Navigation() {
     el?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const handleMarkTap = () => {
+    const rect = markRef.current?.getBoundingClientRect();
+    setBurst({
+      x: rect ? rect.left + rect.width / 2 : window.innerWidth / 2,
+      y: rect ? rect.top + rect.height / 2 : 48,
+    });
+    setPressed(true);
+    window.setTimeout(() => setPressed(false), 180);
+    window.setTimeout(() => setBurst(null), 900);
+  };
+
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
@@ -49,19 +63,20 @@ export function Navigation() {
           scrolled ? "glass-panel py-2.5 px-6 mx-4 md:mx-auto" : ""
         }`}
       >
-        <a
-          href="#hero"
-          onClick={(e) => {
-            e.preventDefault();
+        <button
+          ref={markRef}
+          type="button"
+          onClick={() => {
+            handleMarkTap();
             handleNavClick("#hero");
           }}
           className="group flex items-center gap-3 font-display text-sm tracking-[0.15em] uppercase text-silver"
         >
-          <span className="grid h-9 w-9 place-items-center rounded-full border border-electric/40 bg-electric/10 text-xs font-semibold tracking-normal text-electric shadow-[0_0_20px_rgba(139,123,255,0.18)] transition-colors group-hover:border-electric/70 group-hover:bg-electric/20">
+          <span className={`blood-nav-mark grid h-9 w-9 place-items-center border border-electric/40 bg-electric/10 text-xs font-semibold tracking-normal text-electric ${pressed ? "blood-nav-mark--pressed" : ""}`}>
             MZ
           </span>
           <span className="hidden sm:inline">{profile.name}</span>
-        </a>
+        </button>
 
         <nav className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
@@ -143,6 +158,28 @@ export function Navigation() {
           </motion.div>
         )}
       </AnimatePresence>
+      {burst && (
+        <div className="blood-nav-burst" aria-hidden="true">
+          <span
+            className="blood-nav-burst__ring"
+            style={{ left: burst.x, top: burst.y } as CSSProperties}
+          />
+          {Array.from({ length: 10 }, (_, index) => (
+            <span
+              key={index}
+              className="blood-nav-burst__particle"
+              style={
+                {
+                  left: burst.x,
+                  top: burst.y,
+                  "--angle": `${index * 36}deg`,
+                  "--delay": `${index * 18}ms`,
+                } as CSSProperties
+              }
+            />
+          ))}
+        </div>
+      )}
     </header>
   );
 }
