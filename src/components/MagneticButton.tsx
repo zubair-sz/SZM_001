@@ -8,6 +8,9 @@ type MagneticButtonProps = {
   onClick?: () => void;
   variant?: "solid" | "outline";
   className?: string;
+  target?: "_blank";
+  rel?: string;
+  "aria-label"?: string;
 };
 
 export function MagneticButton({
@@ -17,6 +20,9 @@ export function MagneticButton({
   onClick,
   variant = "solid",
   className = "",
+  target,
+  rel,
+  "aria-label": ariaLabel,
 }: MagneticButtonProps) {
   const ref = useRef<HTMLElement>(null);
   const x = useMotionValue(0);
@@ -43,13 +49,16 @@ export function MagneticButton({
 
   const baseClasses =
     variant === "solid"
-      ? "btn-gradient text-white shadow-[0_8px_30px_rgba(139,123,255,0.35)] hover:shadow-[0_8px_40px_rgba(63,226,224,0.4)] hover:brightness-110"
+      ? "btn-gradient text-void shadow-none hover:brightness-110"
       : "glass-panel text-silver hover:border-electric/50";
 
   return (
     <Component
       ref={ref}
       href={as === "a" ? href : undefined}
+      target={as === "a" ? target : undefined}
+      rel={as === "a" ? rel : undefined}
+      aria-label={ariaLabel}
       onClick={onClick}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}

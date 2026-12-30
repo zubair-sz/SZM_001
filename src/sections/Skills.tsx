@@ -1,6 +1,28 @@
 import { skillGroups } from "../data/content";
 import { Reveal } from "../components/Reveal";
 import { GlassCard } from "../components/GlassCard";
+import {
+  FiCode,
+  FiDatabase,
+  FiGitBranch,
+  FiServer,
+  FiShield,
+  FiCheckCircle,
+  FiTool,
+  FiLayers,
+  FiMonitor,
+} from "react-icons/fi";
+
+const categoryIcons = {
+  Programming: FiCode,
+  Backend: FiServer,
+  "Reactive Programming": FiLayers,
+  Frontend: FiMonitor,
+  Security: FiShield,
+  Testing: FiCheckCircle,
+  Database: FiDatabase,
+  Tools: FiTool,
+};
 
 export function Skills() {
   return (
@@ -22,8 +44,13 @@ export function Skills() {
           {skillGroups.map((group, i) => (
             <Reveal key={group.category} delay={0.05 * i} y={30}>
               <GlassCard className="p-6 h-full">
-                <h3 className="font-display text-sm tracking-[0.1em] uppercase text-electric mb-4">
-                  {group.category}
+                <h3 className="font-display text-sm tracking-[0.1em] uppercase text-electric mb-4 flex items-center gap-2">
+                  {(() => {
+                    const Icon =
+                      categoryIcons[group.category as keyof typeof categoryIcons] ?? FiGitBranch;
+                    return <Icon aria-hidden="true" className="shrink-0" />;
+                  })()}
+                  <span>{group.category}</span>
                 </h3>
                 <ul className="flex flex-wrap gap-2">
                   {group.skills.map((skill) => (

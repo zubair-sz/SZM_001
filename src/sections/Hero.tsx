@@ -1,10 +1,12 @@
-import { useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { HeroScene } from "../components/HeroScene";
+import { FiArrowRight, FiDownload, FiMapPin } from "react-icons/fi";
 import { MagneticButton } from "../components/MagneticButton";
 import { profile } from "../data/content";
 import { gsap } from "../lib/smoothScroll";
 import type { DeviceTier } from "../hooks/useDeviceCapability";
+
+const HeroScene = lazy(() => import("../components/HeroScene"));
 
 export function Hero({ tier }: { tier: DeviceTier }) {
   const scrollHintRef = useRef<HTMLDivElement>(null);
@@ -36,7 +38,9 @@ export function Hero({ tier }: { tier: DeviceTier }) {
       className="relative h-screen w-full overflow-hidden"
     >
       <div className="absolute inset-0">
-        <HeroScene tier={tier} />
+        <Suspense fallback={<div className="h-full w-full" />}>
+          <HeroScene tier={tier} />
+        </Suspense>
       </div>
 
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-void pointer-events-none" />
@@ -48,7 +52,10 @@ export function Hero({ tier }: { tier: DeviceTier }) {
           transition={{ delay: 1.0, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="eyebrow mb-6"
         >
-          {profile.location}
+          <span className="inline-flex items-center gap-2">
+            <FiMapPin aria-hidden="true" />
+            {profile.location}
+          </span>
         </motion.p>
 
         <motion.h1
@@ -88,6 +95,7 @@ export function Hero({ tier }: { tier: DeviceTier }) {
             onClick={() => handleScrollTo("#projects")}
             variant="solid"
           >
+            <FiArrowRight aria-hidden="true" />
             Explore My Work
           </MagneticButton>
           <MagneticButton
@@ -95,6 +103,7 @@ export function Hero({ tier }: { tier: DeviceTier }) {
             href="/resume.pdf"
             variant="outline"
           >
+            <FiDownload aria-hidden="true" />
             Download Resume
           </MagneticButton>
         </motion.div>

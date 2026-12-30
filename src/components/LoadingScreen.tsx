@@ -36,6 +36,8 @@ export function LoadingScreen({ onComplete }: { onComplete: () => void }) {
       {!done && (
         <motion.div
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-void"
+          role="status"
+          aria-live="polite"
           exit={{ opacity: 0, transition: { duration: 0.6, ease: "easeInOut" } }}
         >
           <motion.div
