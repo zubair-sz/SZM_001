@@ -27,11 +27,11 @@ export function AuroraBackground() {
         Math.max(0, window.scrollY / scrollRange)
       );
 
-      moon.style.setProperty("--moon-y", `${-32 + progress * 280}px`);
-      moon.style.setProperty("--moon-x", `${progress * -110}px`);
+      moon.style.setProperty("--moon-y", `${-20 + progress * 220}px`);
+      moon.style.setProperty("--moon-x", `${progress * -70}px`);
       moon.style.setProperty("--moon-rotate", `${progress * 155 - 8}deg`);
-      moon.style.setProperty("--moon-scale", `${0.94 + progress * 0.24}`);
-      moon.style.setProperty("--moon-opacity", `${0.22 + progress * 0.12}`);
+      moon.style.setProperty("--moon-scale", `${1 + progress * 0.16}`);
+      moon.style.setProperty("--moon-opacity", `${0.48 + progress * 0.14}`);
     };
 
     const onScroll = () => {
