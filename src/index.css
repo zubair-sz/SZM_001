@@ -186,6 +186,10 @@ body {
   .aurora-bg::before {
     animation: none;
   }
+  .blood-dragon,
+  .blood-dragon * {
+    animation: none !important;
+  }
 }
 
 .blood-moon {
@@ -350,6 +354,137 @@ body {
     opacity: 0.8;
   }
 }
+
+  .blood-dragon {
+    --dragon-direction: 1;
+    --dragon-speed: 0;
+    --dragon-tilt: 0deg;
+    position: absolute;
+    z-index: 8;
+    left: 0;
+    top: 0;
+    width: clamp(110px, 11vw, 150px);
+    height: auto;
+    pointer-events: none;
+    transform-origin: 50% 50%;
+    opacity: 0.76;
+    filter:
+      drop-shadow(0 10px 18px rgba(9, 9, 9, 0.75))
+      drop-shadow(0 0 8px rgba(255, 66, 88, 0.08));
+    will-change: transform;
+    transition: opacity 0.8s ease;
+  }
+
+  .blood-dragon svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .blood-dragon .dragon-wing--back {
+    transform-origin: 176px 112px;
+    animation: dragon-wing-flap-back 1.05s ease-in-out infinite alternate;
+  }
+
+  .blood-dragon .dragon-wing--front {
+    transform-origin: 181px 112px;
+    animation: dragon-wing-flap-front 0.72s ease-in-out infinite alternate;
+  }
+
+  .blood-dragon .dragon-tail {
+    transform-origin: 145px 94px;
+    animation: dragon-tail-flight 1.25s ease-in-out infinite alternate;
+  }
+
+  .blood-dragon .dragon-head,
+  .blood-dragon .dragon-neck {
+    transform-origin: 205px 66px;
+    animation: dragon-head-flight 2.4s ease-in-out infinite alternate;
+  }
+
+  .blood-dragon .dragon-back-legs {
+    transform-origin: 160px 108px;
+    animation: dragon-leg-flight 0.72s ease-in-out infinite alternate;
+  }
+
+  .blood-dragon--landing,
+  .blood-dragon--sitting {
+    opacity: 0.96;
+  }
+
+  .blood-dragon--landing .dragon-wing,
+  .blood-dragon--sitting .dragon-wing {
+    animation-duration: 1.8s;
+  }
+
+  .blood-dragon--sitting .dragon-wing--back,
+  .blood-dragon--sitting .dragon-wing--front {
+    transform: translateY(8px) rotate(-12deg) scaleY(0.72);
+    animation: dragon-sitting-wing 3.2s ease-in-out infinite alternate;
+  }
+
+  .blood-dragon--sitting .dragon-tail {
+    animation: dragon-tail-sit 2.8s ease-in-out infinite alternate;
+  }
+
+  .blood-dragon--sitting .dragon-head,
+  .blood-dragon--sitting .dragon-neck {
+    animation: dragon-head-sit 3.8s ease-in-out infinite alternate;
+  }
+
+  .blood-dragon--sitting .dragon-back-legs {
+    animation: dragon-leg-sit 2.6s ease-in-out infinite alternate;
+  }
+
+  .blood-dragon--sitting .dragon-body {
+    filter: drop-shadow(0 0 5px rgba(255, 66, 88, 0.12));
+  }
+
+  @keyframes dragon-wing-flap-back {
+    0% { transform: translateY(5px) rotate(-6deg) scaleY(0.78); }
+    100% { transform: translateY(-8px) rotate(12deg) scaleY(1.12); }
+  }
+
+  @keyframes dragon-wing-flap-front {
+    0% { transform: translateY(4px) rotate(8deg) scaleY(0.68); }
+    100% { transform: translateY(-12px) rotate(-10deg) scaleY(1.16); }
+  }
+
+  @keyframes dragon-tail-flight {
+    0% { transform: rotate(-4deg) translateY(1px); }
+    100% { transform: rotate(7deg) translateY(-2px); }
+  }
+
+  @keyframes dragon-head-flight {
+    0% { transform: rotate(-2deg) translateY(1px); }
+    100% { transform: rotate(3deg) translateY(-2px); }
+  }
+
+  @keyframes dragon-leg-flight {
+    0% { transform: rotate(-5deg) translateY(2px); }
+    100% { transform: rotate(5deg) translateY(-3px); }
+  }
+
+  @keyframes dragon-sitting-wing {
+    0% { transform: translateY(8px) rotate(-12deg) scaleY(0.72); }
+    100% { transform: translateY(5px) rotate(-7deg) scaleY(0.78); }
+  }
+
+  @keyframes dragon-tail-sit {
+    0% { transform: rotate(-8deg) translateY(3px); }
+    100% { transform: rotate(5deg) translateY(-1px); }
+  }
+
+  @keyframes dragon-head-sit {
+    0% { transform: rotate(-1deg) translateY(2px); }
+    100% { transform: rotate(2deg) translateY(-1px); }
+  }
+
+  @keyframes dragon-leg-sit {
+    0% { transform: rotate(-2deg); }
+    100% { transform: rotate(2deg); }
+  }
 
 @media (max-width: 768px) {
   .blood-moon {
