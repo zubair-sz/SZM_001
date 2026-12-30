@@ -52,6 +52,22 @@ export function AuroraBackground() {
   return (
     <>
       <div className="aurora-bg" aria-hidden="true" />
+      <div className="blood-atmosphere" aria-hidden="true">
+        <span className="blood-atmosphere__wisps blood-atmosphere__wisps--left" />
+        <span className="blood-atmosphere__wisps blood-atmosphere__wisps--right" />
+        {Array.from({ length: 16 }, (_, index) => (
+          <span
+            key={index}
+            className="blood-atmosphere__ember"
+            style={{
+              left: `${8 + ((index * 37) % 86)}%`,
+              top: `${12 + ((index * 53) % 76)}%`,
+              animationDelay: `${-index * 0.83}s`,
+              animationDuration: `${8 + (index % 5) * 1.7}s`,
+            }}
+          />
+        ))}
+      </div>
       <div ref={moonRef} className="blood-moon" aria-hidden="true">
         <div className="blood-moon__orbit">
           <span className="blood-moon__satellite" />
