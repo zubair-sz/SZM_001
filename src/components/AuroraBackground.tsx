@@ -27,11 +27,11 @@ export function AuroraBackground() {
         Math.max(0, window.scrollY / scrollRange)
       );
 
-      moon.style.setProperty("--moon-y", `${-32 + progress * 280}px`);
-      moon.style.setProperty("--moon-x", `${progress * -110}px`);
+      moon.style.setProperty("--moon-y", `${-20 + progress * 220}px`);
+      moon.style.setProperty("--moon-x", `${progress * -70}px`);
       moon.style.setProperty("--moon-rotate", `${progress * 155 - 8}deg`);
-      moon.style.setProperty("--moon-scale", `${0.94 + progress * 0.24}`);
-      moon.style.setProperty("--moon-opacity", `${0.22 + progress * 0.12}`);
+      moon.style.setProperty("--moon-scale", `${1 + progress * 0.16}`);
+      moon.style.setProperty("--moon-opacity", `${0.48 + progress * 0.14}`);
     };
 
     const onScroll = () => {
@@ -52,6 +52,22 @@ export function AuroraBackground() {
   return (
     <>
       <div className="aurora-bg" aria-hidden="true" />
+      <div className="blood-atmosphere" aria-hidden="true">
+        <span className="blood-atmosphere__wisps blood-atmosphere__wisps--left" />
+        <span className="blood-atmosphere__wisps blood-atmosphere__wisps--right" />
+        {Array.from({ length: 16 }, (_, index) => (
+          <span
+            key={index}
+            className="blood-atmosphere__ember"
+            style={{
+              left: `${8 + ((index * 37) % 86)}%`,
+              top: `${12 + ((index * 53) % 76)}%`,
+              animationDelay: `${-index * 0.83}s`,
+              animationDuration: `${8 + (index % 5) * 1.7}s`,
+            }}
+          />
+        ))}
+      </div>
       <div ref={moonRef} className="blood-moon" aria-hidden="true">
         <div className="blood-moon__orbit">
           <span className="blood-moon__satellite" />
