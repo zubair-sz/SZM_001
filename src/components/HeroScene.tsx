@@ -5,7 +5,6 @@ import { EffectComposer, Bloom, Vignette } from "@react-three/postprocessing";
 import * as THREE from "three";
 import type { DeviceTier } from "../hooks/useDeviceCapability";
 import { SceneErrorBoundary } from "./SceneErrorBoundary";
-import { HeroDragon } from "./HeroDragon";
 
 /**
  * A clean, understated perspective grid fading into the fog — gives the
@@ -49,9 +48,10 @@ function AmbientParticles({ count }: { count: number }) {
 function SceneLights() {
   return (
     <>
-      <ambientLight intensity={0.5} />
-      <pointLight position={[-4, 3, 2]} intensity={0.5} color="#ff4258" />
-      <pointLight position={[4, -1, -2]} intensity={0.35} color="#eeeae4" />
+      <ambientLight intensity={0.38} />
+      <directionalLight position={[-3, 5, 4]} intensity={0.72} color="#fff1e8" />
+      <pointLight position={[-4, 3, 2]} intensity={0.72} color="#ff4258" />
+      <pointLight position={[4, -1, -2]} intensity={0.28} color="#eeeae4" />
     </>
   );
 }
@@ -64,7 +64,6 @@ function SceneContents({ tier }: { tier: DeviceTier }) {
       <SceneLights />
       <GridFloor />
       <AmbientParticles count={particleCount} />
-      <HeroDragon />
     </>
   );
 }
