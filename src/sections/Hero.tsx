@@ -45,7 +45,7 @@ export function Hero({ tier }: { tier: DeviceTier }) {
 
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-void pointer-events-none" />
 
-      <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
+      <div className="absolute inset-0 z-10 h-full flex flex-col items-center justify-center text-center px-6">
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -59,6 +59,7 @@ export function Hero({ tier }: { tier: DeviceTier }) {
         </motion.p>
 
         <motion.h1
+          id="hero-name"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.15, duration: 1, ease: [0.16, 1, 0.3, 1] }}
